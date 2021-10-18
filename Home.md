@@ -12,8 +12,16 @@ The CircleCI Config SDK is a JavaScript package library for generating CircleCI 
 Using npm:
 
 ```shell
-$ npm i --save @circleci/circleci-config-sdk
+$ npm i @circleci/circleci-config-sdk
 ```
+
+Using yarn:
+
+```shell
+$ yarn add @circleci/circleci-config-sdk
+```
+
+### Usage
 
 In Node.js:
 

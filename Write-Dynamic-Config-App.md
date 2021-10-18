@@ -5,6 +5,7 @@ Build a simple JavaScript Dynamic Config App. This app will make use of [CircleC
 See the [full source for this example.](https://github.com/CircleCI-Public/circleci-config-sdk-ts/tree/main/sample/01-dynamic-workflow-javascript)
 
 ## Initialize `.circleci`
+
 In your git repository, in the root directory ensure there is a `.circleci/` directory.
 
 Then add a `config.yml` file and a `dynamic` (or any name) directory.
@@ -23,7 +24,6 @@ The `config.yml` file will use [CircleCI's Dynamic Config](https://circleci.com/
 Copy and paste the following YAML into `config.yml`
 
 ```yaml
-
 version: 2.1
 orbs:
   # Continuation orb makes it easy to send
@@ -65,20 +65,21 @@ The CircleCI Config SDK is a library that can be used in any Node/JavaScript app
 This allows you to use JavaScript to implement logic to modify how we generate our config file using external inputs, such as run-time environment variables, HTTP calls, git data, etc.
 
 Specifically in our example config app, we will accomplish the following:
-* Create one reusable Docker _executor_ (NodeJS) module
-* Create two _job_ modules
-  * Each job will use the reusable executor
-* Conditionally add `jobB` to the _workflow_ using an _if_ statement in JavaScript
+
+- Create one reusable Docker _executor_ (NodeJS) module
+- Create two _job_ modules
+  - Each job will use the reusable executor
+- Conditionally add `jobB` to the _workflow_ using an _if_ statement in JavaScript
 
 ### Setup Node Project
 
 1. `cd` into the `./circleci/dynamic` directory as this will hold all of our config app's source code.
 
 2. Run `npm init` or `yarn init` to initiate the app and create a `package.json` file.
-  a. Once entered, a prompt will appear asking a series of questions. Enter any values you prefer or leave the defaults except for `main`, ensure this property has the value `app.js`
+   a. Once entered, a prompt will appear asking a series of questions. Enter any values you prefer or leave the defaults except for `main`, ensure this property has the value `app.js`
 
 3. Install the CircleCI Config SDK.
-  a.
+   a.
 
 ### Create Config Component Directories
 
@@ -100,8 +101,8 @@ Inside `./circleci/dynamic`, create two directories: `executors` and `jobs`.
 1. Add to the `dynamic/` directory a new `app.js` file
 2. Add to `dynamic/executors/` a `docker-node.js` file
 3. Add to `dynamic/jobs/` two files:
-  a. `jobA.js`
-  b. `jobB.js`
+   a. `jobA.js`
+   b. `jobB.js`
 
 ```
 └── .circleci/
@@ -139,16 +140,14 @@ Initialize a new CircleCI Config.
 
 ```javascript
 // Initiate a new Config
-const myConfig = new CircleCI.Config()
+const myConfig = new CircleCI.Config();
 ```
 
 Add all config elements to the config object.
 
 ```javascript
 // Add elements to the config
-myConfig.addExecutor(dockerNode)
-  .addJob(jobA)
-  .addJob(jobB)
+myConfig.addExecutor(dockerNode).addJob(jobA).addJob(jobB);
 ```
 
 Begin to construct a _Workflow_. The workflow orchestrates how our pipeline will run when executed on CircleCI.
@@ -191,18 +190,18 @@ Finally, write the generated config to a file.
 To do this, we will need to import the node `fs` package. Add the following line to the top of your `app.js`
 
 ```javascript
-const fs = require('fs');
+const fs = require("fs");
 ```
 
 And finally at the bottom of the `app.js` file, write the config to a file. In this example, the file is named `dynamicConfig.yml`.
 
 ```javascript
-fs.writeFile('./dynamicConfig.yml', MyNewConfigYAML, (err) => {
+fs.writeFile("./dynamicConfig.yml", MyNewConfigYAML, (err) => {
   if (err) {
     console.log(err);
-    return
+    return;
   }
-})
+});
 ```
 
 #### Writing An Executor
@@ -213,8 +212,7 @@ Here is the full _Executor_ code
 
 ```javascript
 const CircleCI = require("@circleci/circleci-config-sdk");
-const dockerNode = new CircleCI.Executor.DockerExecutor(
-  "docker-node",
+const dockerNode = new CircleCI.executor.DockerExecutor(
   "cimg/node:lts"
 );
 module.exports = dockerNode;
@@ -254,6 +252,7 @@ module.exports = jobA;
 Do the same for `jobB`.
 
 ## Test it out!
+
 Commit your changes and push your new `./circleci` directory changes.
 
 When your pipeline is triggered, you will see there will be two workflows, one will have a `setup` badge icon. The one with the `setup` badge is our `config.yml` file which built and executed our dynamic config, and the next workflow is the result of our compiled config!

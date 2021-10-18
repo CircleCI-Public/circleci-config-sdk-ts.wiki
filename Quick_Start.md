@@ -37,7 +37,7 @@ const myWorkflow = new CircleCI.Workflow("myWorkflow");
 myConfig.addWorkflow(myWorkflow);
 
 // Create an executor. Reusable.
-const nodeExecutor = new CircleCI.Executor.DockerExecutor(
+const nodeExecutor = new CircleCI.executor.DockerExecutor(
   "node-executor",
   "cimg/node:lts"
 );
@@ -80,4 +80,5 @@ fs.writeFile("./config.yml", MyYamlConfig, (err) => {
 ```
 
 ## Continue to _Usage_
+
 [See usage full documentation](./Usage)
