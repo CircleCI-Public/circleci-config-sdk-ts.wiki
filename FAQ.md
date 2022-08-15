@@ -8,24 +8,19 @@
 
 ## What programing languages are available/supported?
 
-At the time of the Early Preview release (0.4.x) the CircleCI Config SDK will support TypeScript and JavaScript. Before the v1.0.0 release it is planned to support Python, C#, and Java.
+At this time, Javascript and TypeScript are supported. There is an effort to get the library working with the aws/jsii library which would make it interoperable with Java, Python, C# and potentially Go.
 
 This issue is being tracked [here](https://github.com/CircleCI-Public/circleci-config-sdk-ts/issues/51)
 
 ## What features of CircleCI config are _not_ supported by this SDK?
-Currently, the CircleCI Config SDK focuses on feature parity with CircleCI 2.0 configuration. The addition of CircleCI 2.1 configuration introduced many features that attempt to replicate programmatic logic. CircleCI 2.1 features (which are processed to 2.0 on CircleCI) features are not yet supported.
 
-If you are writing a config for yourself with the Config SDK, there should likely not be any reason to implement 2.1 features via JavaScript. Instead it is recommended to use native JavaScript features such as if statements in the place of conditional `when` steps.
+The CircleCI Config SDK is _nearly_ feature complete with the CircleCI Config Schema. Conditionals from CircleCI 2.1 Config such as the `when` _step_ are not yet fully implemented. These features are mostly relevant to the Visual Config Editor, if you are writing your config with Javascript, you should use programatic logic rather than YAML conditionals.
 
-Still, we see value for supporting 2.1 configuration so that we may properly support parsing and manipulating existing 2.1 config.
-
-You can track this issue [here](https://github.com/CircleCI-Public/circleci-config-sdk-ts/issues/53)
+If you discover a component is missing or broken, please [open an issue](https://github.com/CircleCI-Public/circleci-config-sdk-ts/issues/new/choose).
 
 ## Can existing CircleCI config files be parsed?
 
-Parsing existing config files is expected to be available prior to the [1.0.0 General Availability](https://github.com/CircleCI-Public/circleci-config-sdk-ts/projects/2) release.
-
-You can track progress on this feature [here](https://github.com/CircleCI-Public/circleci-config-sdk-ts/issues/52)
+Yes! Config parsing has been delegated to an external library called the [CircleCI-Config-Parser](https://github.com/CircleCI-Public/circleci-config-parser-ts), it is utilized in the [Visual Config Editor](https://github.com/CircleCI-Public/visual-config-editor)
 
 ## Why does my output config look different from a regular CircleCI config?
 
