@@ -37,7 +37,7 @@ const myWorkflow = new CircleCI.Workflow("myWorkflow");
 myConfig.addWorkflow(myWorkflow);
 
 // Create an executor. Reusable.
-const nodeExecutor = new CircleCI.executor.DockerExecutor(
+const nodeExecutor = new CircleCI.executors.DockerExecutor(
   "node-executor",
   "cimg/node:lts"
 );
