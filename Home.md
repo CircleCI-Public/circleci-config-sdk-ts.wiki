@@ -4,7 +4,7 @@ The CircleCI Config SDK is a JavaScript package library for generating CircleCI 
 # Get Started
 * [Install and setup](./Quick_Start)
 * [Usage](./Usage)
-* [SDK API Docs](https://furry-adventure-3f2b45c4.pages.github.io/modules.html)
+* [SDK API Docs](https://circleci-public.github.io/circleci-config-sdk-ts/)
 * [Contributing](https://github.com/CircleCI-Public/circleci-config-sdk-ts/blob/main/CONTRIBUTING.md)
 
 ## Installation
