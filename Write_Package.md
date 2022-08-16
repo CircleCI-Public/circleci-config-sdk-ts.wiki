@@ -1,7 +1,9 @@
 # Centrally Manage Config With Packages
 
 Utilizing the Config SDK package as a dependency of your own published package, you can modularize any customizable components and share them across multiple projects.
-
+<p align="center">
+<img width="50%" src="./img/packaged-config-template.svg">
+<p>
 For example, if you manage a large number of _Node_ projects on CircleCI which all follow a similar workflow pattern, such as running a `test` and `deploy` job, with the `deploy` job only running on a given tag, this can be packaged and utilized in multiple projects.
 
 ## Package
