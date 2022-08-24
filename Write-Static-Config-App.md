@@ -1,4 +1,4 @@
-# How To Write A Static Config App (JavaScript) [IN PROGRESS]
+# How To Write A Static Config App (JavaScript)
 When writing a static config file using the CircleCI Config SDK, it is possible to write your config app and compile the config file locally with the help of git pre-hooks. No YAML is required.
 
 Familiarize yourself with the process of generating a dynamic config, as much of the process is the same.
