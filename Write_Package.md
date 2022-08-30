@@ -23,7 +23,6 @@ const fs = require('fs');
 
 // Node executor
 const dockerNode = new CircleCI.executors.DockerExecutor(
-  "docker-node",
   "cimg/node:lts"
 );
 
