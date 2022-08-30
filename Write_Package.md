@@ -27,17 +27,17 @@ const dockerNode = new CircleCI.executors.DockerExecutor(
 );
 
 // Test Job
-const testJob= new CircleCI.Job("test", dockerNode);
+const testJob = new CircleCI.Job("test", dockerNode);
 testJob.addStep(new CircleCI.commands.Checkout());
 testJob.addStep(new CircleCI.commands.Run({ command: "npm install && npm run test" }));
 
 //Deploy Job
-const deployJob= new CircleCI.Job("deploy", dockerNode);
+const deployJob = new CircleCI.Job("deploy", dockerNode);
 deployJob.addStep(new CircleCI.commands.Checkout());
 deployJob.addStep(new CircleCI.commands.Run({ command: "npm run deploy" }));
 
 //Instantiate Config and Workflow
-const nodeConfig= new CircleCI.Config();
+const nodeConfig = new CircleCI.Config();
 const nodeWorkflow = new CircleCI.Workflow("node-test-deploy");
 nodeConfig.addWorkflow(nodeWorkflow);
 
