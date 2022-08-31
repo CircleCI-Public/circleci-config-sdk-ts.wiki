@@ -50,7 +50,10 @@ nodeWorkflow.jobs.push(wfDeployJob);
 * Exports a CircleCI config for a node project
 */
 export default function writeNodeConfig(deployTag, configPath) {
-  wfDeployJob.parameters.filters.tags.only = deployTag
+  wfDeployJob.parameters.filters = {
+    ...wfDeployJob.parameters.filters,
+    tags: { only: deployTag },
+  }
   fs.writeFile(configPath, nodeConfig.generate(), (err) => {
     if (err) {
       console.error(err);
