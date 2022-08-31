@@ -28,9 +28,9 @@ version: 2.1
 orbs:
   # Continuation orb makes it easy to send
   # the generated config to the continuation API.
-  continuation: circleci/continuation@0.2.0
+  continuation: circleci/continuation@0.3.1
   # Node orb used to build our config app in a Node environment.
-  node: circleci/node@4.7.0
+  node: circleci/node@5.0.2
 setup: true
 jobs:
   generate-config:
