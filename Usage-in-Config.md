@@ -7,11 +7,11 @@ The suggested method for using the Config SDK.
 
 This method builds your config app via [CircleCI's Dynamic Config](https://circleci.com/docs/2.0/dynamic-config/) at the time your pipeline begins. This gives your config app access to build run-time environment variables, git data, and benefit from just-in-time config compilation
 
-[How to write a dynamic config app](../Write-Dynamic-Config-App)
+[How to write a dynamic config app](https://github.com/CircleCI-Public/circleci-config-sdk-ts/wiki/Write-Dynamic-Config-App)
 
 Go a step further and publish your own NPM module using the Config SDK and manage all of your repositories' CI configs from one centrally managed, semantically versioned location.
 
-[Write a config package](../Write-Package)
+[Write a config package](https://github.com/CircleCI-Public/circleci-config-sdk-ts/wiki/Write-Package)
 
 ## Static Config Method
 
