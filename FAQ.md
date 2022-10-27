@@ -2,9 +2,12 @@
 
 - [What programing languages are available/supported?](#what-programing-languages-are-available-supported)
 
-- [What features of CircleCI config are _not_ supported by this SDK?](#what-features-of-circleci-config-are-not-supported-by-this-sdk)
-- [Can existing CircleCI config files be parsed?](can-existing-circleci-config-files-be-parsed)
-- [Why does my output config look different from a regular CircleCI config?](#why_does_my_config_look_different_from_a_regular_circleci_config)
+- [Frequently Asked Questions](#frequently-asked-questions)
+  - [What programing languages are available/supported?](#what-programing-languages-are-availablesupported)
+  - [What features of CircleCI config are _not_ supported by this SDK?](#what-features-of-circleci-config-are-not-supported-by-this-sdk)
+  - [Can existing CircleCI config files be parsed?](#can-existing-circleci-config-files-be-parsed)
+  - [Why does my output config look different from a regular CircleCI config?](#why-does-my-output-config-look-different-from-a-regular-circleci-config)
+  - [How do I use Orbs with the Config SDK?](#how-do-i-use-orbs-with-the-config-sdk)
 
 ## What programing languages are available/supported?
 
@@ -52,3 +55,7 @@ as opposed to the typical:
 2. **YAML Anchors.**
 
 You may notice that replicated portions of your output config file contain YAML anchors which reduce the repeated code with YAML references. This functionality is the default behavior enabled by the current YAML library used. This has no affect on your code and only increases the efficiency by reducing file size.
+
+## How do I use Orbs with the Config SDK?
+
+See: [How to use Orbs in the CircleCI Config SDK](./Use-Orbs.md)
