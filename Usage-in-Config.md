@@ -1,6 +1,6 @@
 # Use The CircleCI Config SDK To Run Your Pipeline
 
-Using the CircleCI Config SDK, we can write a "config app" in JavaScript or TypeScript, rather than a `config.yml` file.
+Using the CircleCI Config SDK, we can write a "config app" in JavaScript or TypeScript, rather than putting our config logic in a `config.yml` file.
 
 ## Dynamic Config Method
 The suggested method for using the Config SDK.
