@@ -29,30 +29,10 @@ Yes! Config parsing has been delegated to an external library called the [Circle
 
 The CircleCI Config SDK makes a few assumptions that lead to generated output that might look slightly different than you are used to.
 
-The config SDK currently takes a "compilation" philosophy where the generated config is seen as the ephemeral compiled code, not the source. So the appearance of the compiled code is seen as less of a priority as long as the output is accurate and valid. It is possible the generated output could go through a secondary formatting step to resolve some of these differences in the future.
+The config SDK currently takes a "compilation" philosophy where the generated config is seen as the ephemeral compiled code, not the source. So the appearance of the compiled code is seen as less of a priority as long as the output is accurate and valid. 
 
-Below are some of the differences you may notice.
 
-1. **Empty objects in the config.**
-
-For standardization purposes, the Config SDK assumes all config keys are objects with the potential parameters. This means some commands which can be strings when they have no parameters according to CircleCI YAML schema, are still treated as empty objects.
-
-This leads to a checkout command for instance that looks like this:
-
-```yaml
-
-- checkout: {}
-
-```
-
-as opposed to the typical:
-
-```yaml
-
-- checkout
-```
-
-2. **YAML Anchors.**
+1. **YAML Anchors.**
 
 You may notice that replicated portions of your output config file contain YAML anchors which reduce the repeated code with YAML references. This functionality is the default behavior enabled by the current YAML library used. This has no affect on your code and only increases the efficiency by reducing file size.
 
