@@ -38,4 +38,4 @@ You may notice that replicated portions of your output config file contain YAML 
 
 ## How do I use Orbs with the Config SDK?
 
-See: [How to use Orbs in the CircleCI Config SDK](./Use-Orbs.md)
+See: [How to use Orbs in the CircleCI Config SDK](./Use-Orbs)

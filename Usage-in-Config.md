@@ -26,4 +26,4 @@ Generate a CircleCI config locally and automatically with git pre-commit hooks. 
 
 ## Examples and Tutorials
 
-- [How to use Orbs in the CircleCI Config SDK](./Use-Orbs.md)
+- [How to use Orbs in the CircleCI Config SDK](./Use-Orbs)
