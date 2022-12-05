@@ -14,4 +14,4 @@ See [building integrations](./Write_integrations).
 
 Similar to the concept of ["Orbs"]() on CircleCI, components created with the CircleCI SDK can be packaged and distributed as Node packages.
 
-See how to [create and publish a package for the CircleCI Config SDK](./Write_Package).
+See how to [create and publish a package for the CircleCI Config SDK](./Write-Package).
